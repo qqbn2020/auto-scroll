@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary_dark">#A5B4FC</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="input_bg">#26262E</color>
+</resources>

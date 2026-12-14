@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">自动刷视频</string>
+    <string name="accessibility_label">自动刷视频</string>
+    <string name="accessibility_desc">用于模拟手指滑动，帮助你在自己的设备上自动切换短视频。该服务只执行滑动手势并识别当前前台应用包名，不读取屏幕内容，也不会上传任何数据。</string>
+
+    <string name="notification_channel_name">自动刷视频运行状态</string>
+    <string name="notification_channel_desc">显示当前刷视频的应用与进度</string>
+    <string name="notification_preparing">准备中…</string>
+    <string name="notification_running_task">正在刷：%1$s</string>
+    <string name="stop">停止</string>
+    <string name="start">开始</string>
+
+    <string name="status_idle">未运行</string>
+    <string name="status_manual_stopped">已停止</string>
+    <string name="status_all_done">已完成全部计划</string>
+
+    <string name="err_no_accessibility">请先开启「自动刷视频」的无障碍服务</string>
+    <string name="err_accessibility_lost">无障碍服务已断开，任务结束</string>
+    <string name="err_no_tasks">请先添加要刷的应用</string>
+    <string name="err_unknown">运行出错</string>
+    <string name="err_launch_failed">无法切换到 %1$s，已跳过该任务</string>
+
+    <string name="main_subtitle">按顺序自动刷短视频，随机间隔 + 拟人滑动</string>
+    <string name="main_idle_detail">添加刷视频计划后点击开始，程序会依次启动应用并自动滑动</string>
+    <string name="main_idle_detail_manual">没有设置计划：点击开始会出现悬浮球，用它控制当前打开 App 的自动滑动</string>
+    <string name="manual_title">悬浮球已显示</string>
+    <string name="manual_detail_idle">打开想刷的短视频 App，点一下悬浮球开始自动滑动；再点一下停止；长按悬浮球可关闭。</string>
+    <string name="manual_detail_running">正在自动滑动 · 再次点击悬浮球即可停止</string>
+    <string name="close_bubble">关闭悬浮球</string>
+    <string name="manual_only">只用悬浮球（不按计划）</string>
+    <string name="bubble_channel_name">悬浮球</string>
+    <string name="bubble_channel_desc">显示悬浮球与自动滑动的状态</string>
+    <string name="bubble_notification_idle">点击悬浮球开始 / 停止滑动</string>
+    <string name="bubble_notification_running">正在自动滑动，点击悬浮球可停止</string>
+    <string name="overlay_toggle">暂停或继续</string>
+    <string name="overlay_paused">已暂停</string>
+    <string name="overlay_outside">已离开计划应用</string>
+    <string name="status_paused_detail">已暂停 · 点按屏幕顶部的胶囊即可继续（任务计时已冻结）</string>
+    <string name="status_outside_detail">已切换到非计划应用，自动暂停；回到计划应用后继续计时</string>
+    <string name="interval_title">随机滑动间隔</string>
+    <string name="interval_label">每次滑动后随机等待 %1$d ~ %2$d 秒</string>
+    <string name="msg_need_overlay">请先授予悬浮窗权限，否则无法在后台切换应用</string>
+    <string name="msg_open_settings_failed">无法打开系统设置</string>
+    <string name="interval_help">每次滑动前会在该区间内随机等待，并额外叠加随机抖动，避免固定节律。</string>
+    <string name="plan_title">刷视频计划</string>
+    <string name="plan_empty">还没有添加应用。按想刷的顺序依次添加，程序会从上到下执行。</string>
+    <string name="add_app">添加应用</string>
+    <string name="permission_title">权限与准备</string>
+    <string name="permission_accessibility">无障碍服务（执行滑动）</string>
+    <string name="permission_overlay">悬浮窗（显示状态 / 后台切应用）</string>
+    <string name="permission_battery">忽略电池优化（防止后台被杀）</string>
+    <string name="granted">已开启</string>
+    <string name="not_granted">去开启</string>
+    <string name="footer_note">原理：通过无障碍手势模拟手指上滑，按计划切换应用。滑动坐标、速度、间隔均为随机，但任何自动化都无法保证绕过平台风控，请自行评估使用风险。</string>
+
+    <string name="picker_title">选择应用</string>
+    <string name="picker_search">搜索应用</string>
+    <string name="picker_loading">正在加载已安装应用…</string>
+    <string name="picker_confirm">添加</string>
+    <string name="picker_confirm_count">添加 %1$d 个应用</string>
+    <string name="picker_empty">没有可添加的应用</string>
+
+    <string name="dialog_duration_title">每个应用刷多久</string>
+    <string name="dialog_duration_hint">分钟（60 = 1 小时）</string>
+    <string name="dialog_edit_minutes">时长（分钟）</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="remove_app">删除</string>
+</resources>

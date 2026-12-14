@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#6366F1</color>
+    <color name="brand_primary_dark">#4338CA</color>
+    <color name="brand_container">#E8E7FF</color>
+    <color name="stop_red">#E5484D</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="overlay_bg">#D91B1B1F</color>
+    <color name="input_bg">#F1F2F6</color>
+    <color name="bubble_active">#22C55E</color>
+</resources>
