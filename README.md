@@ -8,7 +8,7 @@
 
 到 [Releases](https://github.com/qqbn2020/auto-scroll/releases) 下载最新的 `auto-scroll-vX.Y.Z.apk`，手机上允许「安装未知来源应用」后安装即可。
 
-- 安装包使用调试签名，适合个人安装测试；如果后续要长期分发，建议替换成自己的正式签名证书
+- 安装包使用调试签名（证书固定放在 `keystore/debug.keystore`），本地与 CI 构建签名一致，后续版本可直接覆盖升级；正式对外分发请替换成自己的证书
 - 也可以自行编译：见下方「环境与构建」
 
 ## 功能
