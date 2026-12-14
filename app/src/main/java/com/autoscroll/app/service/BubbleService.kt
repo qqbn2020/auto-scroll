@@ -244,7 +244,7 @@ class BubbleService : Service() {
                     accessibilityLost = true
                     break
                 }
-                val foreground = accessibility.currentPackage
+                val foreground = accessibility.foregroundPackage
                 val skip = foreground == null ||
                     foreground == packageName ||
                     foreground == homePackage
@@ -252,7 +252,12 @@ class BubbleService : Service() {
                     accessibility.performSwipe(
                         Humanizer.swipeSpec(resources.displayMetrics, Humanizer.pickAction())
                     )
-                    if (Random.nextFloat() < 0.08f) {
+                    delay(650)
+                    // 误入直播间时上滑不换视频，检测到就返回退出
+                    if (accessibility.exitLiveRoomIfNeeded()) {
+                        delay(900)
+                        accessibility.exitLiveRoomIfNeeded()
+                    } else if (Random.nextFloat() < 0.08f) {
                         delay(Random.nextLong(280L, 720L))
                         AutoAccessibilityService.instance?.performSwipe(
                             Humanizer.swipeSpec(

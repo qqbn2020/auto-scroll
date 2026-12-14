@@ -1,0 +1,61 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Build release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --console=plain
+
+      - name: Rename APK
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          cp app/build/outputs/apk/release/app-release.apk "auto-scroll-${VERSION}.apk"
+          ls -lh auto-scroll-*.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-scroll-apk
+          path: auto-scroll-*.apk
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" auto-scroll-*.apk \
+            --title "自动刷视频 ${GITHUB_REF_NAME}" \
+            --notes "## 下载安装
+
+1. 下载下面的 \`auto-scroll-${GITHUB_REF_NAME}.apk\`
+2. 手机上允许「安装未知来源应用」后安装
+3. 打开后依次授权：无障碍服务 → 悬浮窗 → 忽略电池优化
+
+## 说明
+
+- 安装包使用调试签名，仅供个人学习研究使用
+- 使用前请阅读仓库 README 中的「合规与风险提示」，自动化操作可能违反平台用户协议，账号风险自担"

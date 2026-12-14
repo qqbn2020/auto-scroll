@@ -168,7 +168,7 @@ class ScrollService : Service() {
 
             val now = SystemClock.elapsedRealtime()
             val paused = RunState.state.value.paused
-            val foreground = accessibility.currentPackage
+            val foreground = accessibility.foregroundPackage
             // 只刷计划里的应用，切到别的应用时暂停：不滑动，也不消耗任务时长
             val outside = foreground != null && foreground != task.packageName
             RunState.setOutside(outside)
@@ -219,6 +219,14 @@ class ScrollService : Service() {
         val metrics = resources.displayMetrics
         val action = Humanizer.pickAction()
         accessibility.performSwipe(Humanizer.swipeSpec(metrics, action))
+        delay(650)
+
+        // 误入直播间时上滑不会换视频，也刷不到金币：检测到就退出来
+        if (accessibility.exitLiveRoomIfNeeded()) {
+            delay(900)
+            accessibility.exitLiveRoomIfNeeded()
+            return
+        }
 
         if (action == Humanizer.SwipeAction.NORMAL && Random.nextFloat() < 0.08f) {
             // 偶尔快速连划两下，像遇到不感兴趣的内容
@@ -232,14 +240,14 @@ class ScrollService : Service() {
     private suspend fun openTaskApp(task: TaskItem) {
         var lastSeen = ""
         repeat(3) { attempt ->
-            val current = AutoAccessibilityService.instance?.currentPackage
+            val current = AutoAccessibilityService.instance?.foregroundPackage
             if (current == task.packageName) {
                 delay(Random.nextLong(1_000L, 2_500L))
                 return
             }
             launchApp(task)
             delay(if (attempt == 0) Random.nextLong(4_000L, 7_000L) else 3_500L)
-            val seen = AutoAccessibilityService.instance?.currentPackage ?: ""
+            val seen = AutoAccessibilityService.instance?.foregroundPackage ?: ""
             lastSeen = seen
             if (seen == task.packageName) return
         }

@@ -69,14 +69,16 @@ object Humanizer {
         val width = metrics.widthPixels.toFloat().coerceAtLeast(1f)
         val height = metrics.heightPixels.toFloat().coerceAtLeast(1f)
 
-        // 起点：屏幕中下部、水平中间偏左或偏右都随机
-        val startX = width * (0.34f + Random.nextFloat() * 0.32f)
-        val startY = height * (0.70f + Random.nextFloat() * 0.16f)
+        // 起点：屏幕中部偏左。避开右侧点赞/评论/购物车等互动按钮，
+        // 以及底部评论输入框和 tab 栏，降低误触进直播间/评论区的概率
+        val startX = width * (0.16f + Random.nextFloat() * 0.26f)
+        val startY = height * (0.56f + Random.nextFloat() * 0.16f)
 
         val distance = when (action) {
-            SwipeAction.NORMAL -> height * (0.46f + Random.nextFloat() * 0.22f)
-            SwipeAction.HESITATE -> height * (0.02f + Random.nextFloat() * 0.05f)
-            SwipeAction.REWATCH -> -height * (0.10f + Random.nextFloat() * 0.10f)
+            SwipeAction.NORMAL -> height * (0.34f + Random.nextFloat() * 0.18f)
+            // 「犹豫」的小幅滑动也要给足时长，否则容易被系统判成点击而误触
+            SwipeAction.HESITATE -> height * (0.12f + Random.nextFloat() * 0.08f)
+            SwipeAction.REWATCH -> -height * (0.10f + Random.nextFloat() * 0.08f)
         }
 
         // 终点带一点横向漂移，避免完全垂直的机器感
@@ -85,9 +87,9 @@ object Humanizer {
         val endY = (startY - distance).coerceIn(height * 0.05f, height * 0.95f)
 
         val duration = when (action) {
-            SwipeAction.HESITATE -> Random.nextLong(110L, 250L)
-            SwipeAction.REWATCH -> Random.nextLong(170L, 380L)
-            SwipeAction.NORMAL -> Random.nextLong(120L, 400L)
+            SwipeAction.HESITATE -> Random.nextLong(620L, 1_000L)
+            SwipeAction.REWATCH -> Random.nextLong(420L, 700L)
+            SwipeAction.NORMAL -> Random.nextLong(260L, 420L)
         }
 
         // 控制点制造轻微弧线
@@ -107,7 +109,7 @@ object Humanizer {
             control2Y = control2Y.coerceIn(1f, height - 1f),
             endX = endX.coerceIn(1f, width - 1f),
             endY = endY.coerceIn(1f, height - 1f),
-            durationMs = min(duration, 600L)
+            durationMs = min(duration, 1_100L)
         )
     }
 }

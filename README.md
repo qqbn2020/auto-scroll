@@ -4,6 +4,13 @@
 
 > 仅用于个人学习 Android 无障碍服务 / 前台服务开发，使用前请阅读文末「合规与风险提示」。
 
+## 下载安装
+
+到 [Releases](https://github.com/qqbn2020/auto-scroll/releases) 下载最新的 `auto-scroll-vX.Y.Z.apk`，手机上允许「安装未知来源应用」后安装即可。
+
+- 安装包使用调试签名，适合个人安装测试；如果后续要长期分发，建议替换成自己的正式签名证书
+- 也可以自行编译：见下方「环境与构建」
+
 ## 功能
 
 - **随机间隔**：区间可调（2~120 秒），每次在区间内随机取值，并叠加随机抖动，避免固定节律
@@ -12,6 +19,9 @@
 - **胶囊可拖动**：拖到顺手的位置会被记住，下次运行沿用
 - **悬浮球模式**：没有计划时点「开始」会出现悬浮球——点一下开始刷、再点停止、长按关闭
 - **拟人化**：随机起点/弧线轨迹/随机手势时长，并混入「犹豫小幅滑」「回看一条」「快速连划两下」「看入迷停顿」等行为
+- **防误触**：滑动起点固定在屏幕中部偏左，避开右侧互动按钮和底部评论框/卡片；小幅滑动改为慢速长时，避免被判成点击
+- **直播间自动退出**：滑动后若检测到直播间（底部"说点什么"+礼物/在线/观众等特征），自动按返回键回到视频流继续刷，避免卡在直播间刷不到金币
+- **实时前台识别**：每次滑动前实时读取前台应用包名，切换 App 后点悬浮球立即生效
 - **前台服务 + 通知**：通知栏可一键停止；胶囊带 `FLAG_KEEP_SCREEN_ON` 保持屏幕常亮
 - **体积**：R8 混淆 + 资源压缩，release 包约 1.7 MB（debug 约 5.8 MB）
 
@@ -37,6 +47,27 @@
 ```
 
 安装：`adb install -r app/build/outputs/apk/release/app-release.apk`
+
+### 一键构建脚本
+
+```powershell
+# Windows（默认读取 JAVA_HOME / ANDROID_HOME，产物输出到 dist/）
+powershell -ExecutionPolicy Bypass -File scripts\build-release.ps1
+
+# 也可以显式指定路径
+powershell -ExecutionPolicy Bypass -File scripts\build-release.ps1 -SdkPath "D:\Android\Sdk" -JavaHome "C:\Program Files\Java\jdk-17"
+```
+
+脚本会执行 `assembleRelease`，把 APK 复制成 `dist/auto-scroll-v<versionName>.apk`，并打印体积与 SHA256。
+
+### 自动发布（GitHub Actions）
+
+仓库内置了 [.github/workflows/release.yml](.github/workflows/release.yml)：推送 `v*` 形式的 tag 后会云端构建 release APK，并自动创建 GitHub Release 附上安装包。
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 ## 使用步骤
 
