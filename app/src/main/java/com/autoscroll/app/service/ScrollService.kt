@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.ActivityManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -116,6 +117,8 @@ class ScrollService : Service() {
 
         runJob = scope.launch {
             val problems = mutableListOf<String>()
+            // 上一个已经打开过的应用，切换到新应用后把它结束掉，省内存
+            var previousPackage: String? = null
             try {
                 for ((index, task) in plan.tasks.withIndex()) {
                     if (!isActive) break
@@ -126,6 +129,9 @@ class ScrollService : Service() {
                         RunState.enterTask(index, plan.tasks.size, task.label)
                         updateNotification(getString(R.string.notification_running_task, task.label))
                         openTaskApp(task)
+                        // 确认新应用已经在前台，再把上一个应用的后台进程清掉
+                        releaseApp(previousPackage)
+                        previousPackage = task.packageName
                         runTask(task)
                         RunState.completeTask(index)
                     } catch (ce: CancellationException) {
@@ -136,6 +142,8 @@ class ScrollService : Service() {
                         problems += (t.message ?: getString(R.string.err_unknown))
                     }
                 }
+                // 计划跑完，最后一个应用也一并结束
+                releaseApp(previousPackage)
 
                 val message =
                     if (problems.isEmpty()) getString(R.string.status_all_done) else problems.first()
@@ -253,6 +261,18 @@ class ScrollService : Service() {
         }
         if (lastSeen.isNotEmpty()) {
             throw IllegalStateException(getString(R.string.err_launch_failed, task.label))
+        }
+    }
+
+    /**
+     * 结束指定应用的后台进程以释放内存。
+     * 无 root 时只能清理后台进程（部分 ROM 会忽略该请求），不会影响正在前台的应用。
+     */
+    private fun releaseApp(target: String?) {
+        if (target.isNullOrEmpty() || target == packageName) return
+        runCatching {
+            val manager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            manager.killBackgroundProcesses(target)
         }
     }
 
