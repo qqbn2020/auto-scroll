@@ -6,8 +6,11 @@
 
 ## 下载安装
 
-到 [Releases](https://github.com/qqbn2020/auto-scroll/releases) 下载最新的 `auto-scroll-vX.Y.Z.apk`，手机上允许「安装未知来源应用」后安装即可。
+**最新版直接下载**：[auto-scroll-v1.0.0.apk](https://github.com/qqbn2020/auto-scroll/releases/download/v1.0.0/auto-scroll-v1.0.0.apk)（约 1.7 MB，R8 混淆后的 release 包）
 
+- 全部版本（含更新说明）：[Releases 页面](https://github.com/qqbn2020/auto-scroll/releases)
+- 安装包由 GitHub Actions 在推送 tag 时自动构建并上传，见 [.github/workflows/release.yml](.github/workflows/release.yml)
+- 下载后在手机上允许「安装未知来源应用」即可安装
 - 安装包使用调试签名（证书固定放在 `keystore/debug.keystore`），本地与 CI 构建签名一致，后续版本可直接覆盖升级；正式对外分发请替换成自己的证书
 - 也可以自行编译：见下方「环境与构建」
 
