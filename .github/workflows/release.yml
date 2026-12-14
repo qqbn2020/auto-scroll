@@ -49,13 +49,4 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" auto-scroll-*.apk \
             --title "自动刷视频 ${GITHUB_REF_NAME}" \
-            --notes "## 下载安装
-
-1. 下载下面的 \`auto-scroll-${GITHUB_REF_NAME}.apk\`
-2. 手机上允许「安装未知来源应用」后安装
-3. 打开后依次授权：无障碍服务 → 悬浮窗 → 忽略电池优化
-
-## 说明
-
-- 安装包使用调试签名，仅供个人学习研究使用
-- 使用前请阅读仓库 README 中的「合规与风险提示」，自动化操作可能违反平台用户协议，账号风险自担"
+            --notes "个人学习用安装包（调试签名）。下载后允许安装未知来源应用即可安装；使用前请阅读仓库 README 中的合规与风险提示，账号风险自担。"
