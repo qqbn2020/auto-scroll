@@ -47,6 +47,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" auto-scroll-*.apk \
-            --title "自动刷视频 ${GITHUB_REF_NAME}" \
-            --notes "个人学习用安装包（调试签名）。下载后允许安装未知来源应用即可安装；使用前请阅读仓库 README 中的合规与风险提示，账号风险自担。"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" auto-scroll-*.apk --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" auto-scroll-*.apk \
+              --title "自动刷视频 ${GITHUB_REF_NAME}" \
+              --notes "个人学习用安装包（调试签名）。下载后允许安装未知来源应用即可安装；使用前请阅读仓库 README 中的合规与风险提示，账号风险自担。"
+          fi

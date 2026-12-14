@@ -15,6 +15,20 @@ android {
         versionName = "1.0.0"
     }
 
+    // 仓库内固定了一份调试证书：保证本地与 CI 打出的包签名一致，用户可以覆盖升级。
+    // 正式对外分发时请替换成自己的正式证书。
+    signingConfigs {
+        getByName("debug") {
+            val repoKeyStore = rootProject.file("keystore/debug.keystore")
+            if (repoKeyStore.exists()) {
+                storeFile = repoKeyStore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
             // R8 混淆 + 资源压缩，并把无用代码/资源裁掉
